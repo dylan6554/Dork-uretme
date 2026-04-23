@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DORK ÜRETİCİ</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: black;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .box {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            padding: 10px;
+            width: 300px;
+        }
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        ul {
+            margin-top: 20px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<h1>DORK ÜRETİCİ</h1>
+
+<div class="box">
+    <input id="hedef" placeholder="Domain veya Anahtar kelimeler.">
+    
+    <button onclick="dorklisteleme()">Dorkları Göster</button>
+    <button onclick="dorkarama()">Dorkları Ara</button>
+</div>
+
+<ul id="sonuc"></ul>
+
+<script>
+async function dorklisteleme() {
+    const input = document.getElementById("hedef").value;
+
+    const sonuc = await window.go.main.App.Dorkuret(input);
+
+    const list = document.getElementById("sonuc");
+    list.innerHTML = "";
+
+    sonuc.forEach(d => {
+        const li = document.createElement("li");
+        li.innerText = d;
+        list.appendChild(li);
+    });
+}
+
+async function dorkarama() {
+    const input = document.getElementById("hedef").value;
+
+    const sonuc = await window.go.main.App.Dorkuret(input);
+
+    sonuc.forEach(d => {
+        window.open("https://www.google.com/search?q=" + encodeURIComponent(d));
+    });
+}
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
